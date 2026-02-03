@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - JWT_SECRET=dev_secret_key
+      - PORT=3001
+      - VITE_API_URL=http://localhost:3001
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    restart: unless-stopped
